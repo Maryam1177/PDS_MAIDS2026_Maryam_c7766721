@@ -1,3 +1,17 @@
+<<<<<<< HEAD
+File_object = open("data/MyFile1.txt", "r")
+print(File_object.read())
+File_object.close()
+
+File_object = open("data/MyFile1.txt", "a")
+File_object.write("Today \n")
+File_object.close()
+
+
+File_object = open("data/MyFile1.txt", "r")
+print(File_object.read())
+File_object.close()
+=======
 #opening and closing a file
 File1 = open("MyFile1.txt","a")
 File1.close()
@@ -133,3 +147,4 @@ print(df)
 
 # 4. Automation helps because it does exactly the same steps every time.
 # So anyone who runs the code gets the same result.
+>>>>>>> bdf48676d9e25590f223820fc992a86324cf7c96
