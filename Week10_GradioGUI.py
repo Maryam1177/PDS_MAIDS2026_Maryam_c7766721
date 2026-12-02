@@ -27,7 +27,7 @@ x_test_scaled = scaler.fit_transform(x_test)
 
 # instatiate model
 model = MLPClassifier(max_iter=1000, alpha=1)  # makes the model
-model.fit(x_train, y_train)  # trains the model
+model.fit(x_train_scaled, y_train)  # trains the model
 print("Model Accuracy on training set:", model.score(x_train, y_train))
 print("Model Accuracy on Test Set:", model.score(x_test, y_test))
 
