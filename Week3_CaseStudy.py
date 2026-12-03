@@ -34,15 +34,18 @@ print(df.query("sex == 'male' and `class` =='Third'")['survived'].mean())
 
 # Task 5: Derived Column: Child vs Adult
 df['age_group'] = 'adult'  # creates a new column and labels everyone as adult
-df.loc[df['age'] < 16, 'age_group'] = 'child' # changes the label from adult to child where the age is less tan 16.
+df.loc[df['age'] < 16, 'age_group'] = 'child'  # changes the label from adult to child where the age is less tan 16.
 
 print(df.groupby('age_group')['survived'].mean())
 
 # Task 6 :
+# puts the passengers into groups by class and sex, then counts the passengers
+# and calculates the survival rate of each group
 summary_table = df.groupby(['class', 'sex'])['survived'].agg(['count', 'mean'])
+# shows the groups sorted from the highest survival rate to the lowest
 print(summary_table.sort_values('mean', ascending=False))
 
-# task 7:
+# task 7: Final Reporting Output
 final = df.groupby(['sex', 'class'])['survived'].agg(['count', 'mean']).reset_index()
 final.columns = ['sex', 'class', 'passenger_count', 'survival-rate']
 print(final.sort_values('survival-rate', ascending=False))
