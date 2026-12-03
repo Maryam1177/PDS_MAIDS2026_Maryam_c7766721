@@ -6,7 +6,9 @@ d = {
     "Rating": [4.23, 3.24, 3.98, 2.56, 3.20]
 }
 df = pd.DataFrame(d)
-print(df.mean(numeric_only=True)) # shows the average of the numeric columns
+print(df.mean(numeric_only=True))  # shows the average of the numeric columns
+
+# Calculating Mean and Median:
 
 import pandas as pd
 
@@ -16,14 +18,17 @@ d = {'Name': pd.Series(['Tom', 'James', 'Ricky', 'Vin', 'Steve', 'Smith', 'Jack'
      'Age': pd.Series([25, 26, 25, 23, 30, 29, 23, 34, 40, 30, 51, 46]),
      'Rating': pd.Series([4.23, 3.24, 3.98, 2.56, 3.20, 4.6, 3.8, 3.78, 2.98, 4.80, 4.10, 3.65])}
 # Create a DataFrame
-df = pd.DataFrame(d)
+df = pd.DataFrame(d)  # convert the dictionary into a table
+
 print("Mean Values in the Distribution")
 # Select only numeric columns for mean calculation
 print(df.mean(numeric_only=True))
 print("*******************************")
 print("Median Values in the Distribution")
 # Select only numeric columns for median calculation
-print(df.median(numeric_only=True))
+print(df.median(numeric_only=True))  # shows the middle value of the numeric columns
+
+# calculating Mode:
 
 import pandas as pd
 
@@ -33,7 +38,7 @@ d = {'Name': pd.Series(['Tom', 'James', 'Ricky', 'Vin', 'Steve', 'Smith', 'Jack'
      'Age': pd.Series([25, 26, 25, 23, 30, 25, 23, 34, 40, 30, 25, 46])}
 # Create a DataFrame
 df = pd.DataFrame(d)
-print(df.mode())
+print(df.mode())  # shows the most frequently repeated values
 
 # Q 1 : I choose the median because it is the middle value,
 # If there are a few old people in the group, they pull up the mean.
@@ -43,6 +48,7 @@ print(df.mode())
 
 
 # Measuring Standard Deviation:
+
 import pandas as pd
 
 # Create a Dictionary of series
@@ -67,9 +73,10 @@ d = {'Name': pd.Series(['Tom', 'James', 'Ricky', 'Vin', 'Steve', 'Smith', 'Jack'
      'Rating': pd.Series([4.23, 3.24, 3.98, 2.56, 3.20, 4.6, 3.8, 3.78, 2.98, 4.80, 4.10, 3.65])}
 # Create a DataFrame
 df = pd.DataFrame(d)
+# shows the skewness of the numeric columns
 print(df.skew(numeric_only=True))
 
-# Impact of outliers on Mean , Median , And Skewness
+# Impact of outliers on Mean , Median , And Skewness:
 
 import pandas as pd
 import numpy as np
@@ -81,19 +88,19 @@ symmetric_data = np.random.normal(loc=30, scale=5, size=20).round(1)
 symmetric_data = symmetric_data[symmetric_data > 0]
 df_symmetric = pd.DataFrame({'Value': symmetric_data})
 print("Original Symmetric Dataset (first 5 rows):\n",
-      df_symmetric.head())
+      df_symmetric.head())  # shows the first 5 rows of the dataset
 print("\n--- Initial Statistics ---")
-print(f"Mean: {df_symmetric['Value'].mean():.2f}")
+print(f"Mean: {df_symmetric['Value'].mean():.2f}")  # shows the average of the values with 2 decimal places
 print(f"Median: {df_symmetric['Value'].median():.2f}")
 print(f"Skewness: {df_symmetric['Value'].skew():.2f}")
 
 # Introducing a High Outlier:
 
 # 2. Add a high outlier
-df_high_outlier = df_symmetric.copy()
-df_high_outlier.loc[len(df_high_outlier)] = 100  # Add a very high value
+df_high_outlier = df_symmetric.copy()  # creates a copy of the original dataset
+df_high_outlier.loc[len(df_high_outlier)] = 100  # Adds a new row with a very high value
 print("Dataset with High Outlier (last 5 rows):\n",
-      df_high_outlier.tail())
+      df_high_outlier.tail())  # shows the last 5 rows of the dataset
 print("\n--- Statistics with High Outlier ---")
 print(f"Mean: {df_high_outlier['Value'].mean():.2f}")
 print(f"Median: {df_high_outlier['Value'].median():.2f}")
@@ -102,7 +109,8 @@ print("Explanation")
 print("The Mean increased significantly, pulled towards the high outlier.")
 print("The Median changed much less, as it's only affected by its position.")
 print(
-    "The Skewness became strongly positive (right-skewed), indicating the presence of a high value pulling the 'tail' to the right.")
+    "The Skewness became strongly positive (right-skewed), "
+    "indicating the presence of a high value pulling the 'tail' to the right.")
 
 # Introducing a Low Outlier
 
