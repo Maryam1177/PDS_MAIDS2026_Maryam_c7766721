@@ -18,11 +18,11 @@ print(File_object.read())
 File_object.close()
 
 # opening and closing a file
-File1 = open("MyFile1.txt", "a")
+File1 = open("data/MyFile1.txt", "a")
 File1.close()
 
 # industry standard practice
-with open("MyFile1.txt", "r") as f:
+with open("data/MyFile1.txt", "r") as f:
     data = f.read()
     print(data)
 
@@ -30,7 +30,7 @@ with open("MyFile1.txt", "r") as f:
 # write data in a file.
 
 # opens the file for writing
-file1 = open("myfile.txt", "w")
+file1 = open("data/myfile.txt", "w")
 # creates a list containing three lines of text
 L = ["This is Delhi \n", "This is Paris \n", "This is London \n"]
 # \n is placed to indicate EOL (End of Line)
@@ -41,7 +41,7 @@ file1.writelines(L)
 file1.close()  # to change file access mode
 
 # opens the file for reading and writing
-file1 = open("myfile.txt", "r+")
+file1 = open("data/myfile.txt", "r+")
 # displays the heading
 print("Output of Read function is ")
 print(file1.read())
@@ -81,28 +81,28 @@ file1.close()
 # Append vs write mode
 
 
-file1 = open("myfile.txt", "w")
+file1 = open("data/myfile.txt", "w")
 L = ["This is Delhi \n", "This is Paris \n", "This is London \n"]
 file1.writelines(L)
 file1.close()
 
 # Append-adds at last
-file1 = open("myfile.txt", "a")  # append mode
+file1 = open("data/myfile.txt", "a")  # append mode
 file1.write("Today \n")
 file1.close()
 
-file1 = open("myfile.txt", "r")
+file1 = open("data/myfile.txt", "r")
 print("Output of Readlines after appending")
 print(file1.readlines())
 print()
 file1.close()
 
 # Write-Overwrites
-file1 = open("myfile.txt", "w")  # write mode
+file1 = open("data/myfile.txt", "w")  # write mode
 file1.write("Tomorrow \n")
 file1.close()
 
-file1 = open("myfile.txt", "r")
+file1 = open("data/myfile.txt", "r")
 print("Output of Readlines after writing")
 print(file1.readlines())
 print()
@@ -110,22 +110,22 @@ file1.close()
 
 import pandas as pd
 
-df = pd.read_csv('data.csv', index_col=0)
+df = pd.read_csv('data/data.csv', index_col=0)
 print(df)
 
 # Write an Excel file
-df.to_excel('data.xlsx')
+df.to_excel('data/data.xlsx')
 # Read an Excel file
-df = pd.read_excel('data.xlsx', index_col=0)
+df = pd.read_excel('data/data.xlsx', index_col=0)
 print(df)
 
 df = pd.DataFrame(data=data).T
-df.to_json('data-columns.json')
+df.to_json('data/data-columns.json')
 
 # JASON  files
 df = df.reset_index()
-df.to_json('data-columns.json')
-df.to_json('data-index.json', orient='index')
+df.to_json('data/data-columns.json')
+df.to_json('data/data-index.json', orient='index')
 print(df)
 
 # Explain how this would scale in real-world data systems.

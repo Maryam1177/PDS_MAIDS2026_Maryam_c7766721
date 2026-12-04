@@ -1,33 +1,33 @@
 import pandas as pd
 
-#Task 1:
+#Task 1: File Handling the Professional Way:
 try:
     df = pd.read_csv("missing_file.csv")
-except FileNotFoundError:
-    print("File does not exist.")
+except FileNotFoundError: # if the file cannot be found
+    print("File does not exist.") # displays "File does not exist."
 
 try:
-    df = pd.read_csv("data.csv")
-except Exception as e:
+    df = pd.read_csv("data/data.csv")
+except Exception as e:      # catches errors and stores the error information in e.
     print("Something went wrong:", e)
 
 
 # Task 2:
 import os
 print(os.getcwd())
-# os.chdir("new_folder")
+#os.chdir("new_folder")
 print(os.getcwd())
 
 
 from pathlib import Path
 import pandas as pd
-file_path = Path("data") / "data.csv"
+file_path = Path("data/data.csv")
 df = pd.read_csv(file_path)
 print(df)
 
 # Task 3:
 
-df = pd.read_csv("data.csv")
+df = pd.read_csv("data/data.csv")
 print(df.shape)
 print(df.info())
 print(df.isna().sum())
@@ -40,8 +40,8 @@ data = {
 "user": {
 "name": "Alice",
 "scores": [80, 90, 85]
-}
-}
+}}
+
 print(pd.json_normalize(data))
 
 
