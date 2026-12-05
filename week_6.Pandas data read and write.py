@@ -119,8 +119,8 @@ df.to_excel('data/data.xlsx')
 df = pd.read_excel('data/data.xlsx', index_col=0)
 print(df)
 
-#df = pd.DataFrame(data=data).T
-#df.to_json('data/data-columns.json')
+# df = pd.DataFrame(data=data).T
+# df.to_json('data/data-columns.json')
 
 # JASON  files
 df = df.reset_index()
