@@ -4,7 +4,7 @@ from sklearn.linear_model import LogisticRegression
 import pickle
 
 # reads the diabetes dataset and keeps it in a dataframe
-dataframe = pd.read_csv('data/diabetes(1).csv')
+dataframe = pd.read_csv('../data/diabetes(1).csv')
 # changes the dataframe into a numpy array
 array = dataframe.values
 # selects all the rows and the first 8 columns as the features (X)
@@ -28,7 +28,7 @@ model.fit(X_train, Y_train)
 
 # save the model to disk
 # chooses a file name for the saved model
-filename = 'finalized_model.sav'
+filename = '../finalized_model.sav'
 # saves the trained model to the file using pickle
 pickle.dump(model, open(filename, 'wb'))
 
@@ -50,7 +50,7 @@ print(result)
 # Exercise Task 2:
 # I chose the CO(GT) column to create a target (y)
 
-dataframe = pd.read_excel('data/AirQualityUCI.xlsx')
+dataframe = pd.read_excel('../data/AirQualityUCI.xlsx')
 print(dataframe.head())
 dataframe.info()
 print(dataframe.isna().sum())

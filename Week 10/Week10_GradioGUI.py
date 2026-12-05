@@ -10,7 +10,7 @@ from sklearn.neural_network import MLPClassifier
 import warnings
 
 warnings.filterwarnings('ignore')
-data = pd.read_csv("data/diabetes.csv")
+data = pd.read_csv("../data/diabetes.csv")
 print(data.head())  # shows the first 5 rows
 print(data.columns)  # shows the column name
 

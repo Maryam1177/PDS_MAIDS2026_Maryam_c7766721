@@ -1,28 +1,28 @@
 # open Myfile1.txt for reading
-File_object = open("data/MyFile1.txt", "r")
+File_object = open("../data/MyFile1.txt", "r")
 # reads and shows the contents of the file
 print(File_object.read())
 # closes the file after reading
 File_object.close()
 
 # opens the file to add new content
-File_object = open("data/MyFile1.txt", "a")
+File_object = open("../data/MyFile1.txt", "a")
 # adds "Today" to the end of the file and starts a new line
 File_object.write("Today \n")
 # closes the file after reading
 File_object.close()
 
-File_object = open("data/MyFile1.txt", "r")
+File_object = open("../data/MyFile1.txt", "r")
 # reads and shows the updated contents of the file
 print(File_object.read())
 File_object.close()
 
 # opening and closing a file
-File1 = open("data/MyFile1.txt", "a")
+File1 = open("../data/MyFile1.txt", "a")
 File1.close()
 
 # industry standard practice
-with open("data/MyFile1.txt", "r") as f:
+with open("../data/MyFile1.txt", "r") as f:
     data = f.read()
     print(data)
 
@@ -30,7 +30,7 @@ with open("data/MyFile1.txt", "r") as f:
 # write data in a file.
 
 # opens the file for writing
-file1 = open("data/myfile.txt", "w")
+file1 = open("../data/myfile.txt", "w")
 # creates a list containing three lines of text
 L = ["This is Delhi \n", "This is Paris \n", "This is London \n"]
 # \n is placed to indicate EOL (End of Line)
@@ -41,7 +41,7 @@ file1.writelines(L)
 file1.close()  # to change file access mode
 
 # opens the file for reading and writing
-file1 = open("data/myfile.txt", "r+")
+file1 = open("../data/myfile.txt", "r+")
 # displays the heading
 print("Output of Read function is ")
 print(file1.read())
@@ -81,28 +81,28 @@ file1.close()
 # Append vs write mode
 
 
-file1 = open("data/myfile.txt", "w")
+file1 = open("../data/myfile.txt", "w")
 L = ["This is Delhi \n", "This is Paris \n", "This is London \n"]
 file1.writelines(L)
 file1.close()
 
 # Append-adds at last
-file1 = open("data/myfile.txt", "a")  # append mode
+file1 = open("../data/myfile.txt", "a")  # append mode
 file1.write("Today \n")
 file1.close()
 
-file1 = open("data/myfile.txt", "r")
+file1 = open("../data/myfile.txt", "r")
 print("Output of Readlines after appending")
 print(file1.readlines())
 print()
 file1.close()
 
 # Write-Overwrites
-file1 = open("data/myfile.txt", "w")  # write mode
+file1 = open("../data/myfile.txt", "w")  # write mode
 file1.write("Tomorrow \n")
 file1.close()
 
-file1 = open("data/myfile.txt", "r")
+file1 = open("../data/myfile.txt", "r")
 print("Output of Readlines after writing")
 print(file1.readlines())
 print()
@@ -110,13 +110,13 @@ file1.close()
 
 import pandas as pd
 
-df = pd.read_csv('data/data.csv', index_col=0)
+df = pd.read_csv('../data/data.csv', index_col=0)
 print(df)
 
 # Write an Excel file
 df.to_excel('data/data.xlsx')
 # Read an Excel file
-df = pd.read_excel('data/data.xlsx', index_col=0)
+df = pd.read_excel('../data/data.xlsx', index_col=0)
 print(df)
 
 # df = pd.DataFrame(data=data).T

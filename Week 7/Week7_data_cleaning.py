@@ -29,7 +29,7 @@ print(product_pf)
 # output is same as of first case
 
 
-df = pd.read_csv('data/dirtydata (2).csv')
+df = pd.read_csv('../data/dirtydata (2).csv')
 print(df.head(10))
 
 # Print information about the data:
@@ -42,14 +42,14 @@ print(df.duplicated())
 import pandas as pd
 
 # read the file
-df = pd.read_csv('data/data.csv')
+df = pd.read_csv('../data/data.csv')
 # remove rows containing missing values
 new_df = df.dropna()
 print(new_df.to_string())
 
 import pandas as pd
 
-df = pd.read_csv('data/dirtydata (2).csv')
+df = pd.read_csv('../data/dirtydata (2).csv')
 df_new = df['Calories'].fillna(130)
 
 print(df_new)
