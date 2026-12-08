@@ -114,7 +114,7 @@ df = pd.read_csv('../data/data.csv', index_col=0)
 print(df)
 
 # Write an Excel file
-df.to_excel('data/data.xlsx')
+df.to_excel('../data/data.xlsx')
 # Read an Excel file
 df = pd.read_excel('../data/data.xlsx', index_col=0)
 print(df)
@@ -124,8 +124,8 @@ print(df)
 
 # JASON  files
 df = df.reset_index()
-df.to_json('data/data-columns.json')
-df.to_json('data/data-index.json', orient='index')
+df.to_json('../data/data-columns.json')
+df.to_json('../data/data-index.json', orient='index')
 print(df)
 
 # Explain how this would scale in real-world data systems.
