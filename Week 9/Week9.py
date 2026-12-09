@@ -49,7 +49,15 @@ print(result)
 
 # Exercise Task 2:
 # I chose the CO(GT) column to create a target (y)
+import pickle
+import pandas as pd
+from sklearn.linear_model import model_selection
+from sklearn.linear_model import linearRegression
 
+air_df=pd.read_csv('../data/AirQualityUCI.csv', sep=';',decimal='')
+air_df= air_df.dropna(axis=1, how='all').dropna()
+
+x = air
 dataframe = pd.read_excel('../data/AirQualityUCI.xlsx')
 print(dataframe.head())
 dataframe.info()
