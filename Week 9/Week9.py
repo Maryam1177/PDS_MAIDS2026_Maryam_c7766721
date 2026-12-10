@@ -51,14 +51,12 @@ print(result)
 # I chose the CO(GT) column to create a target (y)
 import pickle
 import pandas as pd
-from sklearn.linear_model import model_selection
+from sklearn import model_selection
 from sklearn.linear_model import linearRegression
 
-air_df=pd.read_csv('../data/AirQualityUCI.csv', sep=';',decimal='')
-air_df= air_df.dropna(axis=1, how='all').dropna()
+# load the data
+df=pd.read_csv('../data/AirQualityUCI.xlxs')
 
-x = air
-dataframe = pd.read_excel('../data/AirQualityUCI.xlsx')
-print(dataframe.head())
-dataframe.info()
-print(dataframe.isna().sum())
+#identifies input (X) and the value to predict (y).
+features= ['PT08.S2(NMHC)', ]
+
