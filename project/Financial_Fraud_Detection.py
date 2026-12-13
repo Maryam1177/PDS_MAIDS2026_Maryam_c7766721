@@ -1,6 +1,5 @@
 import pandas as pd
 
-
 # reads the datasets
 df = pd.read_csv("../project/Financial_Transactions.csv")
 df.info()
@@ -8,19 +7,27 @@ print(df.head())
 print(df.shape)
 
 df = df.drop(['nameOrig', 'oldbalanceOrg', 'newbalanceOrig',
-'nameDest', 'oldbalanceDest', 'newbalanceDest'], axis=1)
+              'nameDest', 'oldbalanceDest', 'newbalanceDest'], axis=1)
 print(df.head())
 print(df.shape)
 # checks if there is any missing value
 # because the model cannot work with empty cells
-isnull = (df.isnull().sum())
-print('isnull=',isnull)
+print(df.isnull().sum())
+print(len(df))
+
+df_without_null = df.dropna()
+print(df_without_null.shape)
+print(len(df_without_null))
+
+df_with_null = (len(df) - len(df_without_null))
+print(df_with_null)
+# shows the percentage of the rows which have the missing values.
+print(df_with_null / (len(df)) * 100)
 
 # discovers the fraud rows
 fraud_rows = df[df['isFraud'] == 1]
 print(fraud_rows.shape)
 print(len(fraud_rows))
-
 
 fraud_rows_without_null = fraud_rows.dropna()
 print(fraud_rows_without_null.shape)
@@ -38,14 +45,11 @@ print((fraud_rows_with_null / len(fraud_rows) * 100))
 print('---------------------------------')
 
 # discovers the genuine rows
-genuine_rows =df[df['isFraud'] == 0]
+genuine_rows = df[df['isFraud'] == 0]
 print(genuine_rows.shape)
 print(len(genuine_rows))
 
-
-
-
-genuine_rows_without_null=genuine_rows.dropna()
+genuine_rows_without_null = genuine_rows.dropna()
 print(genuine_rows_without_null.shape)
 print(len(genuine_rows_without_null))
 
@@ -58,14 +62,11 @@ print("----------------------------------")
 
 print((genuine_rows_with_null / len(genuine_rows) * 100))
 
-
-
 print('***********************************')
 
 transfer_rows = df[df['type'] == 'TRANSFER']
 print(transfer_rows.shape)
 print(len(transfer_rows))
-
 
 transfer_rows_without_null = transfer_rows.dropna()
 print(transfer_rows_without_null.shape)
@@ -87,9 +88,6 @@ cash_out_rows = df[df['type'] == 'CASH_OUT']
 print(cash_out_rows.shape)
 print(len(cash_out_rows))
 
-
-
-
 cash_out_rows_without_null = cash_out_rows.dropna()
 print(cash_out_rows_without_null.shape)
 print(len(cash_out_rows_without_null))
@@ -109,7 +107,6 @@ payment_rows = df[df['type'] == 'PAYMENT']
 print(payment_rows.shape)
 print(len(payment_rows))
 
-
 payment_rows_without_null = payment_rows.dropna()
 print(payment_rows_without_null.shape)
 print(len(payment_rows_without_null))
@@ -117,7 +114,7 @@ print(len(payment_rows_without_null))
 print('---------------------------------')
 
 payment_rows_with_null = (len(payment_rows) - len(payment_rows_without_null))
-print('payment_rows_with_null = ' , payment_rows_with_null)
+print('payment_rows_with_null = ', payment_rows_with_null)
 
 print('_________________________________')
 
@@ -130,9 +127,6 @@ cash_in_rows = df[df['type'] == 'CASH_IN']
 print(cash_in_rows.shape)
 print(len(cash_in_rows))
 
-
-
-
 cash_in_rows_without_null = cash_in_rows.dropna()
 print(cash_in_rows_without_null.shape)
 print(len(cash_in_rows_without_null))
@@ -140,21 +134,17 @@ print(len(cash_in_rows_without_null))
 print('-----------------------------------')
 
 cash_in_rows_with_null = (len(cash_in_rows) - len(cash_in_rows_without_null))
-print('cash_in_rows_with_null =' ,cash_in_rows_with_null)
+print('cash_in_rows_with_null =', cash_in_rows_with_null)
 
 print("----------------------------------")
 
 print((cash_in_rows_with_null / len(cash_in_rows) * 100))
-
 
 print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
 
 debit_rows = df[df['type'] == 'DEBIT']
 print(debit_rows.shape)
 print(len(debit_rows))
-
-
-
 
 debit_rows_without_null = debit_rows.dropna()
 print(debit_rows_without_null.shape)
@@ -179,13 +169,11 @@ print(max_step)
 step_scale = max_step / 24
 print(step_scale)
 
-
 one_week_hour = 7 * 24
 print('one_week_hour =', one_week_hour)
 
 first_week_transactions = df[df['step'] <= one_week_hour]
 print(first_week_transactions)
-
 
 first_week_transactions_without_null = first_week_transactions.dropna()
 print(first_week_transactions_without_null.shape)
@@ -194,18 +182,16 @@ print(len(first_week_transactions_without_null))
 print('-----------------------------------')
 
 first_week_transactions_with_null = (len(first_week_transactions) - len(first_week_transactions_without_null))
-print('first_week_transactions_with_null =' ,first_week_transactions_with_null)
+print('first_week_transactions_with_null =', first_week_transactions_with_null)
 
 print("----------------------------------")
 
 print((first_week_transactions_with_null / len(first_week_transactions) * 100))
 
-
 two_week_hours = 14 * 24
-print (two_week_hours)
-second_week_transactions = df[df['step']. between(one_week_hour + 1 , two_week_hours)]
+print(two_week_hours)
+second_week_transactions = df[df['step'].between(one_week_hour + 1, two_week_hours)]
 print(second_week_transactions)
-
 
 second_week_transactions_without_null = second_week_transactions.dropna()
 print(second_week_transactions_without_null.shape)
@@ -214,19 +200,16 @@ print(len(second_week_transactions_without_null))
 print('-----------------------------------')
 
 second_week_transactions_with_null = (len(second_week_transactions) - len(second_week_transactions_without_null))
-print('second_week_transactions_with_null =' ,second_week_transactions_with_null)
+print('second_week_transactions_with_null =', second_week_transactions_with_null)
 
 print("----------------------------------")
 
 print((second_week_transactions_with_null / len(second_week_transactions) * 100))
 
-
-
 three_week_hours = 21 * 24
-print (three_week_hours)
-third_week_transactions = df[df['step']. between(two_week_hours + 1 , three_week_hours)]
+print(three_week_hours)
+third_week_transactions = df[df['step'].between(two_week_hours + 1, three_week_hours)]
 print(third_week_transactions)
-
 
 third_week_transactions_without_null = third_week_transactions.dropna()
 print(third_week_transactions_without_null.shape)
@@ -235,18 +218,15 @@ print(len(third_week_transactions_without_null))
 print('-----------------------------------')
 
 third_week_transactions_with_null = (len(third_week_transactions) - len(third_week_transactions_without_null))
-print('third_week_transactions_with_null =' ,third_week_transactions_with_null)
+print('third_week_transactions_with_null =', third_week_transactions_with_null)
 
 print("----------------------------------")
 
 print((third_week_transactions_with_null / len(third_week_transactions) * 100))
 
-
-
 forth_week_hours = 743
-forth_week_transactions = df[df['step']. between(three_week_hours + 1 , forth_week_hours)]
+forth_week_transactions = df[df['step'].between(three_week_hours + 1, forth_week_hours)]
 print(forth_week_transactions)
-
 
 forth_week_transactions_without_null = forth_week_transactions.dropna()
 print(forth_week_transactions_without_null.shape)
@@ -255,11 +235,33 @@ print(len(forth_week_transactions_without_null))
 print('-----------------------------------')
 
 forth_week_transactions_with_null = (len(forth_week_transactions) - len(forth_week_transactions_without_null))
-print('forth_week_transactions_with_null =' ,forth_week_transactions_with_null)
+print('forth_week_transactions_with_null =', forth_week_transactions_with_null)
 
 print("----------------------------------")
 
 print((forth_week_transactions_with_null / len(forth_week_transactions) * 100))
 
+fraud_df = df[df['isFraud'] == 1]
+print(fraud_df.shape)
+
+fraud_percentage = (len(fraud_df)) / (len(df)) * 100
+print(fraud_percentage)
+
+# deletes the rows which have missing values as they are most likely MCAR.
+df = df.dropna(axis=0)
+print(df.shape)
+print(df.head())
+
+# checks to ensure there is no more missing value
+print(df.isnull().sum())
 
 
+
+new_fraud_df = df[df['isFraud'] == 1]
+print(new_fraud_df.shape)
+
+new_fraud_percentage = (len(new_fraud_df)) / (len(df)) * 100
+print('new_fraud_percentage =', new_fraud_percentage)
+
+# shows the difference percentage of fraud before and after dropping the missing values.
+print((fraud_percentage) - (new_fraud_percentage))
