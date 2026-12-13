@@ -13,7 +13,8 @@ print(df.head())
 print(df.shape)
 # checks if there is any missing value
 # because the model cannot work with empty cells
-print(df.isnull().sum())
+isnull = (df.isnull().sum())
+print('isnull=',isnull)
 
 # discovers the fraud rows
 fraud_rows = df[df['isFraud'] == 1]
@@ -28,7 +29,7 @@ print(len(fraud_rows_without_null))
 print('---------------------------------')
 
 fraud_rows_with_null = (len(fraud_rows) - len(fraud_rows_without_null))
-print(fraud_rows_with_null)
+print('fraud_rows_with_null =', fraud_rows_with_null)
 
 print('_________________________________')
 
@@ -42,6 +43,8 @@ print(genuine_rows.shape)
 print(len(genuine_rows))
 
 
+
+
 genuine_rows_without_null=genuine_rows.dropna()
 print(genuine_rows_without_null.shape)
 print(len(genuine_rows_without_null))
@@ -49,7 +52,7 @@ print(len(genuine_rows_without_null))
 print('-----------------------------------')
 
 genuine_rows_with_null = (len(genuine_rows) - len(genuine_rows_without_null))
-print(genuine_rows_with_null)
+print('genuine_rows_with_null =', genuine_rows_with_null)
 
 print("----------------------------------")
 
@@ -57,16 +60,206 @@ print((genuine_rows_with_null / len(genuine_rows) * 100))
 
 
 
+print('***********************************')
+
+transfer_rows = df[df['type'] == 'TRANSFER']
+print(transfer_rows.shape)
+print(len(transfer_rows))
+
+
+transfer_rows_without_null = transfer_rows.dropna()
+print(transfer_rows_without_null.shape)
+print(len(transfer_rows_without_null))
+
+print('---------------------------------')
+
+transfer_rows_with_null = (len(transfer_rows) - len(transfer_rows_without_null))
+print('transfer_rows_with_null =', transfer_rows_with_null)
+
+print('_________________________________')
+
+print((transfer_rows_with_null / len(transfer_rows) * 100))
+
+print('**********************************')
+
+# discovers the CASH_OUT rows
+cash_out_rows = df[df['type'] == 'CASH_OUT']
+print(cash_out_rows.shape)
+print(len(cash_out_rows))
 
 
 
 
+cash_out_rows_without_null = cash_out_rows.dropna()
+print(cash_out_rows_without_null.shape)
+print(len(cash_out_rows_without_null))
+
+print('-----------------------------------')
+
+cash_out_rows_with_null = (len(cash_out_rows) - len(cash_out_rows_without_null))
+print('cash_out_rows_with_null =', cash_out_rows_with_null)
+
+print("----------------------------------")
+
+print((cash_out_rows_with_null / len(cash_out_rows) * 100))
+
+print('===================================')
+
+payment_rows = df[df['type'] == 'PAYMENT']
+print(payment_rows.shape)
+print(len(payment_rows))
+
+
+payment_rows_without_null = payment_rows.dropna()
+print(payment_rows_without_null.shape)
+print(len(payment_rows_without_null))
+
+print('---------------------------------')
+
+payment_rows_with_null = (len(payment_rows) - len(payment_rows_without_null))
+print('payment_rows_with_null = ' , payment_rows_with_null)
+
+print('_________________________________')
+
+print((payment_rows_with_null / len(payment_rows) * 100))
+
+print('**********************************')
+
+# discovers the CASH_OUT rows
+cash_in_rows = df[df['type'] == 'CASH_IN']
+print(cash_in_rows.shape)
+print(len(cash_in_rows))
 
 
 
 
+cash_in_rows_without_null = cash_in_rows.dropna()
+print(cash_in_rows_without_null.shape)
+print(len(cash_in_rows_without_null))
+
+print('-----------------------------------')
+
+cash_in_rows_with_null = (len(cash_in_rows) - len(cash_in_rows_without_null))
+print('cash_in_rows_with_null =' ,cash_in_rows_with_null)
+
+print("----------------------------------")
+
+print((cash_in_rows_with_null / len(cash_in_rows) * 100))
 
 
+print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
+
+debit_rows = df[df['type'] == 'DEBIT']
+print(debit_rows.shape)
+print(len(debit_rows))
+
+
+
+
+debit_rows_without_null = debit_rows.dropna()
+print(debit_rows_without_null.shape)
+print(len(debit_rows_without_null))
+
+print('---------------------------------')
+
+debit_rows_with_null = (len(debit_rows) - len(debit_rows_without_null))
+print('debit_rows_with_null =', debit_rows_with_null)
+
+print('_________________________________')
+
+print((debit_rows_with_null / len(debit_rows) * 100))
+
+print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
+
+max_step = df['step'].max()
+print(max_step)
+
+# if each step is one hour, 743 hours divided by 24 is about 31 days
+# and it is close to 30 days (case study).
+step_scale = max_step / 24
+print(step_scale)
+
+
+one_week_hour = 7 * 24
+print('one_week_hour =', one_week_hour)
+
+first_week_transactions = df[df['step'] <= one_week_hour]
+print(first_week_transactions)
+
+
+first_week_transactions_without_null = first_week_transactions.dropna()
+print(first_week_transactions_without_null.shape)
+print(len(first_week_transactions_without_null))
+
+print('-----------------------------------')
+
+first_week_transactions_with_null = (len(first_week_transactions) - len(first_week_transactions_without_null))
+print('first_week_transactions_with_null =' ,first_week_transactions_with_null)
+
+print("----------------------------------")
+
+print((first_week_transactions_with_null / len(first_week_transactions) * 100))
+
+
+two_week_hours = 14 * 24
+print (two_week_hours)
+second_week_transactions = df[df['step']. between(one_week_hour + 1 , two_week_hours)]
+print(second_week_transactions)
+
+
+second_week_transactions_without_null = second_week_transactions.dropna()
+print(second_week_transactions_without_null.shape)
+print(len(second_week_transactions_without_null))
+
+print('-----------------------------------')
+
+second_week_transactions_with_null = (len(second_week_transactions) - len(second_week_transactions_without_null))
+print('second_week_transactions_with_null =' ,second_week_transactions_with_null)
+
+print("----------------------------------")
+
+print((second_week_transactions_with_null / len(second_week_transactions) * 100))
+
+
+
+three_week_hours = 21 * 24
+print (three_week_hours)
+third_week_transactions = df[df['step']. between(two_week_hours + 1 , three_week_hours)]
+print(third_week_transactions)
+
+
+third_week_transactions_without_null = third_week_transactions.dropna()
+print(third_week_transactions_without_null.shape)
+print(len(third_week_transactions_without_null))
+
+print('-----------------------------------')
+
+third_week_transactions_with_null = (len(third_week_transactions) - len(third_week_transactions_without_null))
+print('third_week_transactions_with_null =' ,third_week_transactions_with_null)
+
+print("----------------------------------")
+
+print((third_week_transactions_with_null / len(third_week_transactions) * 100))
+
+
+
+forth_week_hours = 743
+forth_week_transactions = df[df['step']. between(three_week_hours + 1 , forth_week_hours)]
+print(forth_week_transactions)
+
+
+forth_week_transactions_without_null = forth_week_transactions.dropna()
+print(forth_week_transactions_without_null.shape)
+print(len(forth_week_transactions_without_null))
+
+print('-----------------------------------')
+
+forth_week_transactions_with_null = (len(forth_week_transactions) - len(forth_week_transactions_without_null))
+print('forth_week_transactions_with_null =' ,forth_week_transactions_with_null)
+
+print("----------------------------------")
+
+print((forth_week_transactions_with_null / len(forth_week_transactions) * 100))
 
 
 
