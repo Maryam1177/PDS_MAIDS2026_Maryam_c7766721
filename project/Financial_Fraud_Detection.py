@@ -277,3 +277,22 @@ zero_transaction = df[df['amount'] == 0]
 print(len(zero_transaction))
 
 print(zero_transaction)
+
+high_value_transaction = df[df['amount'] >= 10000000]
+print(len(high_value_transaction))
+print(high_value_transaction)
+
+
+high_value_fraud = high_value_transaction[high_value_transaction['isFraud'] == 1]
+print(high_value_fraud)
+
+# fraud percentage among the transactions whose amount is 10,000,000 or more.
+high_value_fraud_percentage = (len(high_value_fraud) / len(high_value_transaction) * 100)
+print(high_value_fraud_percentage)
+
+fraud_with_high_value_percentage = (len(high_value_fraud) / len(new_fraud_df) * 100)
+print(fraud_with_high_value_percentage)
+
+# shows the value names in the Amount Category column
+print(df['Amount Category'].unique())
+
