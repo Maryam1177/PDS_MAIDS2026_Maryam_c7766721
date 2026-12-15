@@ -255,8 +255,6 @@ print(df.head())
 # checks to ensure there is no more missing value
 print(df.isnull().sum())
 
-
-
 new_fraud_df = df[df['isFraud'] == 1]
 print(new_fraud_df.shape)
 
@@ -265,3 +263,17 @@ print('new_fraud_percentage =', new_fraud_percentage)
 
 # shows the difference percentage of fraud before and after dropping the missing values.
 print((fraud_percentage) - (new_fraud_percentage))
+
+# shows the minimum number of the step column.
+print(df['step'].min())
+
+# shows the values name in the type column.
+print(df['type'].unique())
+
+print(df['amount'].max())
+print(df['amount'].min())
+
+zero_transaction = df[df['amount'] == 0]
+print(len(zero_transaction))
+
+print(zero_transaction)
