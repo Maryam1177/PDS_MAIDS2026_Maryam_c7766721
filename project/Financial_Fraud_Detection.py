@@ -305,11 +305,11 @@ print('-------------------------------------------------')
 import matplotlib.pyplot as plt
 import numpy as np
 
-X = np.array(['CASH_IN' , 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER'])
+X = np.array(['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER'])
 # these numbers are taken from the result of the groupby() method.
 y = np.array([0, 42.099579, 0, 0, 75.552081])
 
-plt.bar(X,y, color='blue')
+plt.bar(X, y, color='blue')
 
 plt.title('The fraud rate of each transaction type')
 plt.xlabel('Transaction type')
@@ -317,3 +317,17 @@ plt.ylabel('% Fraud rate')
 
 plt.show()
 
+print('-------------------------------------------------')
+
+print(df.groupby('Amount Category')['isFraud'].mean() * 100)
+
+X = np.array(['Low', 'Medium', 'High'])
+y = np.array([10.052448, 31.755078, 90.111643])
+
+plt.bar(X, y, color='green')
+
+plt.title('The fraud rate of each amount category')
+plt.xlabel('Amount category')
+plt.ylabel('% Fraud rate')
+
+plt.show()
