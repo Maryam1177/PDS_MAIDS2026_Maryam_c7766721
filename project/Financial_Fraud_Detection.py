@@ -331,3 +331,21 @@ plt.xlabel('Amount category')
 plt.ylabel('% Fraud rate')
 
 plt.show()
+
+print('----------------------------------')
+
+fraud_first_week = first_week_transactions_without_null[first_week_transactions_without_null['isFraud'] == 1]
+fraud_rate_first_week = len(fraud_first_week) / len(first_week_transactions_without_null) * 100
+print(fraud_rate_first_week)
+
+fraud_second_week = second_week_transactions_without_null[second_week_transactions_without_null['isFraud'] == 1]
+fraud_rate_second_week = len(fraud_second_week) / len(second_week_transactions_without_null) * 100
+print(fraud_rate_second_week)
+
+fraud_third_week = third_week_transactions_without_null[third_week_transactions_without_null['isFraud'] == 1]
+fraud_rate_third_week = len(fraud_third_week) / len(third_week_transactions_without_null) * 100
+print(fraud_rate_third_week)
+
+fraud_forth_week = forth_week_transactions_without_null[forth_week_transactions_without_null['isFraud'] == 1]
+fraud_rate_forth_week = len(fraud_forth_week) / len(forth_week_transactions_without_null) * 100
+print(fraud_rate_forth_week)
