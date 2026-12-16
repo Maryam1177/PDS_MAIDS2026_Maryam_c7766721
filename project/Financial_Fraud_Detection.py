@@ -363,3 +363,32 @@ plt.xlabel('Week')
 plt.ylabel('% Fraud rate')
 
 plt.show()
+
+print('-------------------------------------------')
+
+# from sklearn.model_selection import train_test_split
+# from sklearn.linear_model import LogisticRegression
+#
+# X = df[['step', 'type', 'amount', 'Amount Category' ]]
+# y = df['isFraud']
+#
+# X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=50)
+# clf = LogisticRegression()
+# clf.fit(X_train, y_train)
+
+
+df['transfer'] = df['type'] == 'TRANSFER'
+print(df.head())
+
+df['ash_out'] = df['type'] == 'CASH_OUT'
+print(df.head())
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+X = df[['step', 'amount', 'Amount Category', 'cash in', 'transfer']]
+y = df['isFraud']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=50)
+clf = LogisticRegression()
+clf.fit(X_train, y_train)
