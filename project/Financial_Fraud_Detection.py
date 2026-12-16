@@ -282,7 +282,6 @@ high_value_transaction = df[df['amount'] >= 10000000]
 print(len(high_value_transaction))
 print(high_value_transaction)
 
-
 high_value_fraud = high_value_transaction[high_value_transaction['isFraud'] == 1]
 print(high_value_fraud)
 
@@ -295,4 +294,26 @@ print(fraud_with_high_value_percentage)
 
 # shows the value names in the Amount Category column
 print(df['Amount Category'].unique())
+
+print('-------------------------------------------------')
+
+# shows the fraud rate of each transaction type.
+print(df.groupby('type')['isFraud'].mean() * 100)
+
+print('-------------------------------------------------')
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+X = np.array(['CASH_IN' , 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER'])
+# these numbers are taken from the result of the groupby() method.
+y = np.array([0, 42.099579, 0, 0, 75.552081])
+
+plt.bar(X,y, color='blue')
+
+plt.title('The fraud rate of each transaction type')
+plt.xlabel('Transaction type')
+plt.ylabel('% Fraud rate')
+
+plt.show()
 
