@@ -224,22 +224,22 @@ print("----------------------------------")
 
 print((third_week_transactions_with_null / len(third_week_transactions) * 100))
 
-forth_week_hours = 743
-forth_week_transactions = df[df['step'].between(three_week_hours + 1, forth_week_hours)]
-print(forth_week_transactions)
+fourth_week_hours = 743
+fourth_week_transactions = df[df['step'].between(three_week_hours + 1, fourth_week_hours)]
+print(fourth_week_transactions)
 
-forth_week_transactions_without_null = forth_week_transactions.dropna()
-print(forth_week_transactions_without_null.shape)
-print(len(forth_week_transactions_without_null))
+fourth_week_transactions_without_null = fourth_week_transactions.dropna()
+print(fourth_week_transactions_without_null.shape)
+print(len(fourth_week_transactions_without_null))
 
 print('-----------------------------------')
 
-forth_week_transactions_with_null = (len(forth_week_transactions) - len(forth_week_transactions_without_null))
-print('forth_week_transactions_with_null =', forth_week_transactions_with_null)
+fourth_week_transactions_with_null = (len(fourth_week_transactions) - len(fourth_week_transactions_without_null))
+print('fourth_week_transactions_with_null =', fourth_week_transactions_with_null)
 
 print("----------------------------------")
 
-print((forth_week_transactions_with_null / len(forth_week_transactions) * 100))
+print((fourth_week_transactions_with_null / len(fourth_week_transactions) * 100))
 
 fraud_df = df[df['isFraud'] == 1]
 print(fraud_df.shape)
@@ -346,6 +346,20 @@ fraud_third_week = third_week_transactions_without_null[third_week_transactions_
 fraud_rate_third_week = len(fraud_third_week) / len(third_week_transactions_without_null) * 100
 print(fraud_rate_third_week)
 
-fraud_forth_week = forth_week_transactions_without_null[forth_week_transactions_without_null['isFraud'] == 1]
-fraud_rate_forth_week = len(fraud_forth_week) / len(forth_week_transactions_without_null) * 100
-print(fraud_rate_forth_week)
+fraud_fourth_week = fourth_week_transactions_without_null[fourth_week_transactions_without_null['isFraud'] == 1]
+fraud_rate_fourth_week = len(fraud_fourth_week) / len(fourth_week_transactions_without_null) * 100
+print(fraud_rate_fourth_week)
+
+print('-------------------------------------------')
+
+X = np.array(['First Week', 'Second Week', 'Third Week', 'forth Week'])
+
+y = np.array([28.129878239150795, 20.606486359911017, 36.37301423560966, 77.84870730928823])
+
+plt.bar(X, y, color='red')
+
+plt.title('The fraud rate of each week')
+plt.xlabel('Week')
+plt.ylabel('% Fraud rate')
+
+plt.show()
