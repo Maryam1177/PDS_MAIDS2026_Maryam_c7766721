@@ -21,9 +21,10 @@ print(len(df_without_null))
 
 df_with_null = (len(df) - len(df_without_null))
 print(df_with_null)
+print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$)')
 # shows the percentage of the rows which have the missing values.
 print(df_with_null / (len(df)) * 100)
-
+print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
 # discovers the fraud rows
 fraud_rows = df[df['isFraud'] == 1]
 print(fraud_rows.shape)
@@ -165,7 +166,7 @@ max_step = df['step'].max()
 print(max_step)
 
 # if each step is one hour, 743 hours divided by 24 is about 31 days
-# and it is close to 30 days (case study).
+# and it is close to 30 days (case study).22927
 step_scale = max_step / 24
 print(step_scale)
 
@@ -249,6 +250,7 @@ print(fraud_percentage)
 
 # deletes the rows which have missing values as they are most likely MCAR.
 df = df.dropna(axis=0)
+print('@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@')
 print(df.shape)
 print(df.head())
 
@@ -378,17 +380,19 @@ print('-------------------------------------------')
 
 
 df['transfer'] = df['type'] == 'TRANSFER'
-print(df.head())
 
-df['ash_out'] = df['type'] == 'CASH_OUT'
+df['cash out'] = df['type'] == 'CASH_OUT'
 print(df.head())
 
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 
-X = df[['step', 'amount', 'Amount Category', 'cash in', 'transfer']]
+X = df[['step', 'amount', 'cash out', 'transfer']]
 y = df['isFraud']
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=50)
-clf = LogisticRegression()
+clf = LogisticRegression(solver='lbfgs', max_iter=1000)
 clf.fit(X_train, y_train)
+
+y_pred = clf.predict(X_test)
+print(clf.score(X_test, y_test))
