@@ -1,4 +1,9 @@
 import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+import pickle
 
 # reads the datasets
 df = pd.read_csv("../project/Financial_Transactions.csv")
@@ -304,8 +309,7 @@ print(df.groupby('type')['isFraud'].mean() * 100)
 
 print('-------------------------------------------------')
 
-import matplotlib.pyplot as plt
-import numpy as np
+
 
 X = np.array(['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER'])
 # these numbers are taken from the result of the groupby() method.
@@ -384,8 +388,7 @@ df['transfer'] = df['type'] == 'TRANSFER'
 df['cash out'] = df['type'] == 'CASH_OUT'
 print(df.head())
 
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
+
 
 X = df[['step', 'amount', 'cash out', 'transfer']]
 y = df['isFraud']
@@ -396,3 +399,10 @@ clf.fit(X_train, y_train)
 
 y_pred = clf.predict(X_test)
 print(clf.score(X_test, y_test))
+
+filename = 'model_fraud.sav'
+pickle.dump(clf, open(filename, 'wb'))
+
+loaded_model = pickle.load(open(filename, 'rb'))
+print(loaded_model.score(X_test, y_test))
+
