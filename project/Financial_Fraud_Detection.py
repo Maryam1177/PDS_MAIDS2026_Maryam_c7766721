@@ -4,6 +4,10 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 import pickle
+import gradio as gr
+import warnings
+
+warnings.filterwarnings('ignore')
 
 # reads the datasets
 df = pd.read_csv("../project/Financial_Transactions.csv")
@@ -309,8 +313,6 @@ print(df.groupby('type')['isFraud'].mean() * 100)
 
 print('-------------------------------------------------')
 
-
-
 X = np.array(['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER'])
 # these numbers are taken from the result of the groupby() method.
 y = np.array([0, 42.099579, 0, 0, 75.552081])
@@ -388,9 +390,27 @@ df['transfer'] = df['type'] == 'TRANSFER'
 df['cash out'] = df['type'] == 'CASH_OUT'
 print(df.head())
 
+# when it's checked in app, it shows that it really depends on the 'step' and with the high step even when
+# the 'CASH_IN' transaction type which never had fraud is chosen, it predicts fraud. As the future transactions always
+# have high step, the model cannot predict correctly.
+# X = df[['step', 'amount', 'cash out', 'transfer']]
+# y = df['isFraud']
+#
+# X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=50)
+# clf = LogisticRegression(solver='lbfgs', max_iter=1000)
+# clf.fit(X_train, y_train)
+#
+# y_pred = clf.predict(X_test)
+# print(clf.score(X_test, y_test))
+#
+# filename = 'model_fraud.sav'
+# pickle.dump(clf, open(filename, 'wb'))
+#
+# loaded_model = pickle.load(open(filename, 'rb'))
+# print(loaded_model.score(X_test, y_test))
 
 
-X = df[['step', 'amount', 'cash out', 'transfer']]
+X = df[['amount', 'cash out', 'transfer']]
 y = df['isFraud']
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=50)
@@ -406,3 +426,43 @@ pickle.dump(clf, open(filename, 'wb'))
 loaded_model = pickle.load(open(filename, 'rb'))
 print(loaded_model.score(X_test, y_test))
 
+
+# This is the first version of the app that is made based on the tutorial,
+# it does not work well as it allows the users to choose any number for cash_out and transfer
+# and the other transaction types are missing.
+# def fraud(step,amount,cash_out,transfer):
+#     x = np.array([step,amount,cash_out,transfer])
+#     prediction = loaded_model.predict(x.reshape(1, -1))
+#     return prediction
+#
+# outputs = gr.Textbox()
+# app = gr.Interface(fn=fraud,inputs=['number', 'number', 'number', 'number'],
+#  outputs=outputs,description='This is a fraud model')
+
+# this version is working with the model which includes 'step'.
+# def fraud(step, amount, NAME):
+#     cash_out = NAME == 'CASH_OUT'
+#     transfer = NAME == 'TRANSFER'
+#     x = np.array([step, amount, cash_out, transfer])
+#     prediction = loaded_model.predict(x.reshape(1, -1))
+#     return prediction
+
+# app = gr.Interface(fn=fraud,inputs=['number', 'number', gr.Dropdown(label='Transaction_Type', choices=['TRANSFER','CASH_OUT', 'CASH_IN','DEBIT', 'PAYMENT'])],
+#                                     outputs=outputs,description='This is a fraud model')
+
+
+def fraud(amount, NAME):
+    cash_out = NAME == 'CASH_OUT'
+    transfer = NAME == 'TRANSFER'
+    x = np.array([amount, cash_out, transfer])
+    prediction = loaded_model.predict(x.reshape(1, -1))
+    return prediction
+
+
+outputs = gr.Textbox()
+
+app = gr.Interface(fn=fraud, inputs=['number', gr.Dropdown(label='Transaction_Type',
+                                                           choices=['TRANSFER', 'CASH_OUT', 'CASH_IN', 'DEBIT',
+                                                                    'PAYMENT'])],
+                   outputs=outputs, description='This is a fraud model')
+app.launch(share=True)
