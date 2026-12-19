@@ -308,6 +308,23 @@ print(df['Amount Category'].unique())
 
 print('-------------------------------------------------')
 
+# shows the mean, median and skewness of the 'amount' column
+print(df['amount'].mean())
+print(df['amount'].median())
+print(df['amount'].skew())
+
+# shows the frequency distribution of the 'amount' column to represent its skewness.
+plt.hist(df['amount'])
+plt.title('Histogram of amount')
+plt.xlabel('Amount')
+plt.ylabel('Frequency')
+plt.show()
+
+#shows the mode of the 'type' column
+print(df['type'].mode())
+
+print('-------------------------------------------------')
+
 # shows the fraud rate of each transaction type.
 print(df.groupby('type')['isFraud'].mean() * 100)
 
