@@ -132,7 +132,7 @@ print((payment_rows_with_null / len(payment_rows) * 100))
 
 print('**********************************')
 
-# discovers the CASH_OUT rows
+# discovers the CASH_IN rows
 cash_in_rows = df[df['type'] == 'CASH_IN']
 print(cash_in_rows.shape)
 print(len(cash_in_rows))
@@ -175,7 +175,7 @@ max_step = df['step'].max()
 print(max_step)
 
 # if each step is one hour, 743 hours divided by 24 is about 31 days
-# and it is close to 30 days (case study).22927
+# and it is close to 30 days (case study).
 step_scale = max_step / 24
 print(step_scale)
 
@@ -234,22 +234,23 @@ print("----------------------------------")
 
 print((third_week_transactions_with_null / len(third_week_transactions) * 100))
 
-fourth_week_hours = 743
-fourth_week_transactions = df[df['step'].between(three_week_hours + 1, fourth_week_hours)]
-print(fourth_week_transactions)
+remaining_days_hours = 743
+remaining_days_transactions = df[df['step'].between(three_week_hours + 1, remaining_days_hours)]
+print(remaining_days_transactions)
 
-fourth_week_transactions_without_null = fourth_week_transactions.dropna()
-print(fourth_week_transactions_without_null.shape)
-print(len(fourth_week_transactions_without_null))
+remaining_days_transactions_without_null = remaining_days_transactions.dropna()
+print(remaining_days_transactions_without_null.shape)
+print(len(remaining_days_transactions_without_null))
 
 print('-----------------------------------')
 
-fourth_week_transactions_with_null = (len(fourth_week_transactions) - len(fourth_week_transactions_without_null))
-print('fourth_week_transactions_with_null =', fourth_week_transactions_with_null)
+remaining_days_transactions_with_null = (
+            len(remaining_days_transactions) - len(remaining_days_transactions_without_null))
+print('remaining_days_transactions_with_null =', remaining_days_transactions_with_null)
 
 print("----------------------------------")
 
-print((fourth_week_transactions_with_null / len(fourth_week_transactions) * 100))
+print((remaining_days_transactions_with_null / len(remaining_days_transactions) * 100))
 
 fraud_df = df[df['isFraud'] == 1]
 print(fraud_df.shape)
@@ -320,7 +321,7 @@ plt.xlabel('Amount')
 plt.ylabel('Frequency')
 plt.show()
 
-#shows the mode of the 'type' column
+# shows the mode of the 'type' column
 print(df['type'].mode())
 
 print('-------------------------------------------------')
@@ -371,20 +372,20 @@ fraud_third_week = third_week_transactions_without_null[third_week_transactions_
 fraud_rate_third_week = len(fraud_third_week) / len(third_week_transactions_without_null) * 100
 print(fraud_rate_third_week)
 
-fraud_fourth_week = fourth_week_transactions_without_null[fourth_week_transactions_without_null['isFraud'] == 1]
-fraud_rate_fourth_week = len(fraud_fourth_week) / len(fourth_week_transactions_without_null) * 100
+fraud_fourth_week = remaining_days_transactions_without_null[remaining_days_transactions_without_null['isFraud'] == 1]
+fraud_rate_fourth_week = len(fraud_fourth_week) / len(remaining_days_transactions_without_null) * 100
 print(fraud_rate_fourth_week)
 
 print('-------------------------------------------')
 
-X = np.array(['First Week', 'Second Week', 'Third Week', 'forth Week'])
+X = np.array(['First Week', 'Second Week', 'Third Week', 'Remaining_days'])
 
 y = np.array([28.129878239150795, 20.606486359911017, 36.37301423560966, 77.84870730928823])
 
 plt.bar(X, y, color='red')
 
-plt.title('The fraud rate of each week')
-plt.xlabel('Week')
+plt.title('The fraud rate of each period')
+plt.xlabel('Period')
 plt.ylabel('% Fraud rate')
 
 plt.show()
