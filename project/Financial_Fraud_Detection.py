@@ -15,6 +15,7 @@ df.info()
 print(df.head())
 print(df.shape)
 
+# deletes the balance and name columns because they are not needed
 df = df.drop(['nameOrig', 'oldbalanceOrg', 'newbalanceOrig',
               'nameDest', 'oldbalanceDest', 'newbalanceDest'], axis=1)
 print(df.head())
@@ -324,6 +325,8 @@ plt.ylabel('% Fraud rate')
 
 plt.show()
 
+# this is the first test of the model, and it gave an error because the type and Amount Category columns are strings
+# and the model only works with numbers.
 # from sklearn.model_selection import train_test_split
 # from sklearn.linear_model import LogisticRegression
 #
@@ -334,7 +337,8 @@ plt.show()
 # clf = LogisticRegression()
 # clf.fit(X_train, y_train)
 
-
+# creates the new columns with True and False values for TRANSFER and CASH_OUT,
+# because the model cannot work with strings.
 df['transfer'] = df['type'] == 'TRANSFER'
 
 df['cash out'] = df['type'] == 'CASH_OUT'
@@ -359,10 +363,12 @@ print(df.head())
 # loaded_model = pickle.load(open(filename, 'rb'))
 # print(loaded_model.score(X_test, y_test))
 
-
+# the final model without the 'step' column
 X = df[['amount', 'cash out', 'transfer']]
 y = df['isFraud']
 
+# the model uses 20% of the data for testing and 80% for training and random_state makes
+# the result the same every time.
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=50)
 clf = LogisticRegression(solver='lbfgs', max_iter=1000)
 clf.fit(X_train, y_train)
@@ -370,6 +376,7 @@ clf.fit(X_train, y_train)
 y_pred = clf.predict(X_test)
 print('Model Accuracy on Test Set:', clf.score(X_test, y_test))
 
+# saves the model with 'pickle' and it opens it again to check whether it is saved correctly.
 filename = 'model_fraud.sav'
 pickle.dump(clf, open(filename, 'wb'))
 
@@ -402,9 +409,13 @@ print('Loaded Model Accuracy:', loaded_model.score(X_test, y_test))
 #                                     outputs=outputs,description='This is a fraud model')
 
 
-def fraud(amount, Transaction_type):
-    cash_out = Transaction_type == 'CASH_OUT'
-    transfer = Transaction_type == 'TRANSFER'
+# the last version of the app which works without the 'step' column
+def fraud(amount, transaction_type):
+    """
+    It predicts whether a transaction is fraud or not based on the type and amount.
+    """
+    cash_out = transaction_type == 'CASH_OUT'
+    transfer = transaction_type == 'TRANSFER'
     x = np.array([amount, cash_out, transfer])
     prediction = loaded_model.predict(x.reshape(1, -1))
     return prediction
