@@ -9,7 +9,7 @@ import warnings
 
 warnings.filterwarnings('ignore')
 
-# reads the datasets
+# reads the dataset
 df = pd.read_csv("../project/Financial_Transactions.csv")
 df.info()
 print(df.head())
@@ -19,8 +19,8 @@ df = df.drop(['nameOrig', 'oldbalanceOrg', 'newbalanceOrig',
               'nameDest', 'oldbalanceDest', 'newbalanceDest'], axis=1)
 print(df.head())
 print(df.shape)
-# checks if there is any missing value
-# because the model cannot work with empty cells
+
+# checks if there is any missing value because the model cannot work with empty cells
 print(df.isnull().sum())
 print(len(df))
 
@@ -30,10 +30,10 @@ print(len(df_without_null))
 
 df_with_null = (len(df) - len(df_without_null))
 print(df_with_null)
-print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$)')
+
 # shows the percentage of the rows which have the missing values.
-print(df_with_null / (len(df)) * 100)
-print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
+print('missing values =', df_with_null / (len(df)) * 100)
+
 # discovers the fraud rows
 fraud_rows = df[df['isFraud'] == 1]
 print(fraud_rows.shape)
@@ -43,16 +43,10 @@ fraud_rows_without_null = fraud_rows.dropna()
 print(fraud_rows_without_null.shape)
 print(len(fraud_rows_without_null))
 
-print('---------------------------------')
-
 fraud_rows_with_null = (len(fraud_rows) - len(fraud_rows_without_null))
 print('fraud_rows_with_null =', fraud_rows_with_null)
 
-print('_________________________________')
-
-print((fraud_rows_with_null / len(fraud_rows) * 100))
-
-print('---------------------------------')
+print('fraud missing value rate =', (fraud_rows_with_null / len(fraud_rows) * 100))
 
 # discovers the genuine rows
 genuine_rows = df[df['isFraud'] == 0]
@@ -63,16 +57,10 @@ genuine_rows_without_null = genuine_rows.dropna()
 print(genuine_rows_without_null.shape)
 print(len(genuine_rows_without_null))
 
-print('-----------------------------------')
-
 genuine_rows_with_null = (len(genuine_rows) - len(genuine_rows_without_null))
 print('genuine_rows_with_null =', genuine_rows_with_null)
 
-print("----------------------------------")
-
-print((genuine_rows_with_null / len(genuine_rows) * 100))
-
-print('***********************************')
+print('missing rate in genuine rows =', (genuine_rows_with_null / len(genuine_rows) * 100))
 
 transfer_rows = df[df['type'] == 'TRANSFER']
 print(transfer_rows.shape)
@@ -82,16 +70,10 @@ transfer_rows_without_null = transfer_rows.dropna()
 print(transfer_rows_without_null.shape)
 print(len(transfer_rows_without_null))
 
-print('---------------------------------')
-
 transfer_rows_with_null = (len(transfer_rows) - len(transfer_rows_without_null))
 print('transfer_rows_with_null =', transfer_rows_with_null)
 
-print('_________________________________')
-
-print((transfer_rows_with_null / len(transfer_rows) * 100))
-
-print('**********************************')
+print('missing rate in TRANSFER rows =', (transfer_rows_with_null / len(transfer_rows) * 100))
 
 # discovers the CASH_OUT rows
 cash_out_rows = df[df['type'] == 'CASH_OUT']
@@ -102,16 +84,10 @@ cash_out_rows_without_null = cash_out_rows.dropna()
 print(cash_out_rows_without_null.shape)
 print(len(cash_out_rows_without_null))
 
-print('-----------------------------------')
-
 cash_out_rows_with_null = (len(cash_out_rows) - len(cash_out_rows_without_null))
 print('cash_out_rows_with_null =', cash_out_rows_with_null)
 
-print("----------------------------------")
-
-print((cash_out_rows_with_null / len(cash_out_rows) * 100))
-
-print('===================================')
+print('missing rate in the CASH_OUT rows =', (cash_out_rows_with_null / len(cash_out_rows) * 100))
 
 payment_rows = df[df['type'] == 'PAYMENT']
 print(payment_rows.shape)
@@ -121,16 +97,10 @@ payment_rows_without_null = payment_rows.dropna()
 print(payment_rows_without_null.shape)
 print(len(payment_rows_without_null))
 
-print('---------------------------------')
-
 payment_rows_with_null = (len(payment_rows) - len(payment_rows_without_null))
 print('payment_rows_with_null = ', payment_rows_with_null)
 
-print('_________________________________')
-
-print((payment_rows_with_null / len(payment_rows) * 100))
-
-print('**********************************')
+print('missing rate in PAYMENT rows =', (payment_rows_with_null / len(payment_rows) * 100))
 
 # discovers the CASH_IN rows
 cash_in_rows = df[df['type'] == 'CASH_IN']
@@ -141,16 +111,10 @@ cash_in_rows_without_null = cash_in_rows.dropna()
 print(cash_in_rows_without_null.shape)
 print(len(cash_in_rows_without_null))
 
-print('-----------------------------------')
-
 cash_in_rows_with_null = (len(cash_in_rows) - len(cash_in_rows_without_null))
 print('cash_in_rows_with_null =', cash_in_rows_with_null)
 
-print("----------------------------------")
-
-print((cash_in_rows_with_null / len(cash_in_rows) * 100))
-
-print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
+print('missing rate in CASH_IN rows =', (cash_in_rows_with_null / len(cash_in_rows) * 100))
 
 debit_rows = df[df['type'] == 'DEBIT']
 print(debit_rows.shape)
@@ -160,24 +124,18 @@ debit_rows_without_null = debit_rows.dropna()
 print(debit_rows_without_null.shape)
 print(len(debit_rows_without_null))
 
-print('---------------------------------')
-
 debit_rows_with_null = (len(debit_rows) - len(debit_rows_without_null))
 print('debit_rows_with_null =', debit_rows_with_null)
 
-print('_________________________________')
-
-print((debit_rows_with_null / len(debit_rows) * 100))
-
-print('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$')
+print('missing rate in DEBIT rows =', (debit_rows_with_null / len(debit_rows) * 100))
 
 max_step = df['step'].max()
-print(max_step)
+print('max step =', max_step)
 
 # if each step is one hour, 743 hours divided by 24 is about 31 days
 # and it is close to 30 days (case study).
 step_scale = max_step / 24
-print(step_scale)
+print('step scale =', step_scale)
 
 one_week_hour = 7 * 24
 print('one_week_hour =', one_week_hour)
@@ -189,14 +147,10 @@ first_week_transactions_without_null = first_week_transactions.dropna()
 print(first_week_transactions_without_null.shape)
 print(len(first_week_transactions_without_null))
 
-print('-----------------------------------')
-
 first_week_transactions_with_null = (len(first_week_transactions) - len(first_week_transactions_without_null))
 print('first_week_transactions_with_null =', first_week_transactions_with_null)
 
-print("----------------------------------")
-
-print((first_week_transactions_with_null / len(first_week_transactions) * 100))
+print('missing rate in the first week =', (first_week_transactions_with_null / len(first_week_transactions) * 100))
 
 two_week_hours = 14 * 24
 print(two_week_hours)
@@ -207,14 +161,10 @@ second_week_transactions_without_null = second_week_transactions.dropna()
 print(second_week_transactions_without_null.shape)
 print(len(second_week_transactions_without_null))
 
-print('-----------------------------------')
-
 second_week_transactions_with_null = (len(second_week_transactions) - len(second_week_transactions_without_null))
 print('second_week_transactions_with_null =', second_week_transactions_with_null)
 
-print("----------------------------------")
-
-print((second_week_transactions_with_null / len(second_week_transactions) * 100))
+print('missing rate in the second week =', (second_week_transactions_with_null / len(second_week_transactions) * 100))
 
 three_week_hours = 21 * 24
 print(three_week_hours)
@@ -225,14 +175,11 @@ third_week_transactions_without_null = third_week_transactions.dropna()
 print(third_week_transactions_without_null.shape)
 print(len(third_week_transactions_without_null))
 
-print('-----------------------------------')
-
 third_week_transactions_with_null = (len(third_week_transactions) - len(third_week_transactions_without_null))
 print('third_week_transactions_with_null =', third_week_transactions_with_null)
 
-print("----------------------------------")
-
-print((third_week_transactions_with_null / len(third_week_transactions) * 100))
+print('missing rate in the third week =',
+      (third_week_transactions_with_null / len(third_week_transactions) * 100))
 
 remaining_days_hours = 743
 remaining_days_transactions = df[df['step'].between(three_week_hours + 1, remaining_days_hours)]
@@ -242,25 +189,22 @@ remaining_days_transactions_without_null = remaining_days_transactions.dropna()
 print(remaining_days_transactions_without_null.shape)
 print(len(remaining_days_transactions_without_null))
 
-print('-----------------------------------')
-
 remaining_days_transactions_with_null = (
-            len(remaining_days_transactions) - len(remaining_days_transactions_without_null))
+        len(remaining_days_transactions) - len(remaining_days_transactions_without_null))
 print('remaining_days_transactions_with_null =', remaining_days_transactions_with_null)
 
-print("----------------------------------")
-
-print((remaining_days_transactions_with_null / len(remaining_days_transactions) * 100))
+print('missing rate in the remaining days =',
+      (remaining_days_transactions_with_null / len(remaining_days_transactions) * 100))
 
 fraud_df = df[df['isFraud'] == 1]
 print(fraud_df.shape)
 
 fraud_percentage = (len(fraud_df)) / (len(df)) * 100
-print(fraud_percentage)
+print('fraud percentage before dropping the missing values =', fraud_percentage)
 
 # deletes the rows which have missing values as they are most likely MCAR.
 df = df.dropna(axis=0)
-print('@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@')
+
 print(df.shape)
 print(df.head())
 
@@ -274,24 +218,24 @@ new_fraud_percentage = (len(new_fraud_df)) / (len(df)) * 100
 print('new_fraud_percentage =', new_fraud_percentage)
 
 # shows the difference percentage of fraud before and after dropping the missing values.
-print((fraud_percentage) - (new_fraud_percentage))
+print('difference fraud before and after =', fraud_percentage - new_fraud_percentage)
 
 # shows the minimum number of the step column.
-print(df['step'].min())
+print('min step =', df['step'].min())
 
-# shows the values name in the type column.
+# shows the value names in the type column.
 print(df['type'].unique())
 
-print(df['amount'].max())
-print(df['amount'].min())
+print('max amount =', df['amount'].max())
+print('min amount =', df['amount'].min())
 
 zero_transaction = df[df['amount'] == 0]
-print(len(zero_transaction))
+print('number of zero transactions =', len(zero_transaction))
 
 print(zero_transaction)
 
 high_value_transaction = df[df['amount'] >= 10000000]
-print(len(high_value_transaction))
+print('number of 10 million or more transactions =', len(high_value_transaction))
 print(high_value_transaction)
 
 high_value_fraud = high_value_transaction[high_value_transaction['isFraud'] == 1]
@@ -299,20 +243,19 @@ print(high_value_fraud)
 
 # fraud percentage among the transactions whose amount is 10,000,000 or more.
 high_value_fraud_percentage = (len(high_value_fraud) / len(high_value_transaction) * 100)
-print(high_value_fraud_percentage)
+print('high value fraud percentage =', high_value_fraud_percentage)
 
+# high value percentage among the fraud transactions
 fraud_with_high_value_percentage = (len(high_value_fraud) / len(new_fraud_df) * 100)
-print(fraud_with_high_value_percentage)
+print('fraud with high value percentage =', fraud_with_high_value_percentage)
 
 # shows the value names in the Amount Category column
 print(df['Amount Category'].unique())
 
-print('-------------------------------------------------')
-
 # shows the mean, median and skewness of the 'amount' column
-print(df['amount'].mean())
-print(df['amount'].median())
-print(df['amount'].skew())
+print('mean amount =', df['amount'].mean())
+print('median amount =', df['amount'].median())
+print('skew amount =', df['amount'].skew())
 
 # shows the frequency distribution of the 'amount' column to represent its skewness.
 plt.hist(df['amount'])
@@ -324,12 +267,8 @@ plt.show()
 # shows the mode of the 'type' column
 print(df['type'].mode())
 
-print('-------------------------------------------------')
-
 # shows the fraud rate of each transaction type.
 print(df.groupby('type')['isFraud'].mean() * 100)
-
-print('-------------------------------------------------')
 
 X = np.array(['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER'])
 # these numbers are taken from the result of the groupby() method.
@@ -342,8 +281,6 @@ plt.xlabel('Transaction type')
 plt.ylabel('% Fraud rate')
 
 plt.show()
-
-print('-------------------------------------------------')
 
 print(df.groupby('Amount Category')['isFraud'].mean() * 100)
 
@@ -358,27 +295,24 @@ plt.ylabel('% Fraud rate')
 
 plt.show()
 
-print('----------------------------------')
-
 fraud_first_week = first_week_transactions_without_null[first_week_transactions_without_null['isFraud'] == 1]
 fraud_rate_first_week = len(fraud_first_week) / len(first_week_transactions_without_null) * 100
-print(fraud_rate_first_week)
+print('fraud rate first week =', fraud_rate_first_week)
 
 fraud_second_week = second_week_transactions_without_null[second_week_transactions_without_null['isFraud'] == 1]
 fraud_rate_second_week = len(fraud_second_week) / len(second_week_transactions_without_null) * 100
-print(fraud_rate_second_week)
+print('fraud rate second week =', fraud_rate_second_week)
 
 fraud_third_week = third_week_transactions_without_null[third_week_transactions_without_null['isFraud'] == 1]
 fraud_rate_third_week = len(fraud_third_week) / len(third_week_transactions_without_null) * 100
-print(fraud_rate_third_week)
+print('fraud rate third week =', fraud_rate_third_week)
 
-fraud_fourth_week = remaining_days_transactions_without_null[remaining_days_transactions_without_null['isFraud'] == 1]
-fraud_rate_fourth_week = len(fraud_fourth_week) / len(remaining_days_transactions_without_null) * 100
-print(fraud_rate_fourth_week)
+fraud_remaining_days = remaining_days_transactions_without_null[
+    remaining_days_transactions_without_null['isFraud'] == 1]
+fraud_rate_remaining_days = len(fraud_remaining_days) / len(remaining_days_transactions_without_null) * 100
+print('fraud rate remaining days =', fraud_rate_remaining_days)
 
-print('-------------------------------------------')
-
-X = np.array(['First Week', 'Second Week', 'Third Week', 'Remaining_days'])
+X = np.array(['First Week', 'Second Week', 'Third Week', 'Remaining days'])
 
 y = np.array([28.129878239150795, 20.606486359911017, 36.37301423560966, 77.84870730928823])
 
@@ -389,8 +323,6 @@ plt.xlabel('Period')
 plt.ylabel('% Fraud rate')
 
 plt.show()
-
-print('-------------------------------------------')
 
 # from sklearn.model_selection import train_test_split
 # from sklearn.linear_model import LogisticRegression
@@ -436,16 +368,16 @@ clf = LogisticRegression(solver='lbfgs', max_iter=1000)
 clf.fit(X_train, y_train)
 
 y_pred = clf.predict(X_test)
-print(clf.score(X_test, y_test))
+print('Model Accuracy on Test Set:', clf.score(X_test, y_test))
 
 filename = 'model_fraud.sav'
 pickle.dump(clf, open(filename, 'wb'))
 
 loaded_model = pickle.load(open(filename, 'rb'))
-print(loaded_model.score(X_test, y_test))
+print('Loaded Model Accuracy:', loaded_model.score(X_test, y_test))
 
 
-# This is the first version of the app that is made based on the tutorial,
+# This is the first version of the app that is made based on the tutorial, but
 # it does not work well as it allows the users to choose any number for cash_out and transfer
 # and the other transaction types are missing.
 # def fraud(step,amount,cash_out,transfer):
@@ -465,13 +397,14 @@ print(loaded_model.score(X_test, y_test))
 #     prediction = loaded_model.predict(x.reshape(1, -1))
 #     return prediction
 
-# app = gr.Interface(fn=fraud,inputs=['number', 'number', gr.Dropdown(label='Transaction_Type', choices=['TRANSFER','CASH_OUT', 'CASH_IN','DEBIT', 'PAYMENT'])],
+# app = gr.Interface(fn=fraud,inputs=['number', 'number', gr.Dropdown(label='Transaction_Type',
+# choices=['TRANSFER','CASH_OUT', 'CASH_IN','DEBIT', 'PAYMENT'])],
 #                                     outputs=outputs,description='This is a fraud model')
 
 
-def fraud(amount, NAME):
-    cash_out = NAME == 'CASH_OUT'
-    transfer = NAME == 'TRANSFER'
+def fraud(amount, Transaction_type):
+    cash_out = Transaction_type == 'CASH_OUT'
+    transfer = Transaction_type == 'TRANSFER'
     x = np.array([amount, cash_out, transfer])
     prediction = loaded_model.predict(x.reshape(1, -1))
     return prediction
