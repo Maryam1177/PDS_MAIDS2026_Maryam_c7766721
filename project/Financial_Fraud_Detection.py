@@ -15,7 +15,8 @@ df.info()
 print(df.head())
 print(df.shape)
 
-# deletes the balance and name columns because they are not needed
+# deletes the balance columns because they are not reliable
+# and the name columns because they are not needed
 df = df.drop(['nameOrig', 'oldbalanceOrg', 'newbalanceOrig',
               'nameDest', 'oldbalanceDest', 'newbalanceDest'], axis=1)
 print(df.head())
@@ -27,54 +28,47 @@ print(len(df))
 
 df_without_null = df.dropna()
 print(df_without_null.shape)
-print(len(df_without_null))
 
 df_with_null = (len(df) - len(df_without_null))
 print(df_with_null)
 
 # shows the percentage of the rows which have the missing values.
-print('missing values =', df_with_null / (len(df)) * 100)
+print('% of rows with missing values =', df_with_null / (len(df)) * 100)
 
 # discovers the fraud rows
 fraud_rows = df[df['isFraud'] == 1]
 print(fraud_rows.shape)
-print(len(fraud_rows))
 
 fraud_rows_without_null = fraud_rows.dropna()
 print(fraud_rows_without_null.shape)
-print(len(fraud_rows_without_null))
 
 fraud_rows_with_null = (len(fraud_rows) - len(fraud_rows_without_null))
 print('fraud_rows_with_null =', fraud_rows_with_null)
 
-print('fraud missing value rate =', (fraud_rows_with_null / len(fraud_rows) * 100))
+print('% of fraud rows with missing values =', (fraud_rows_with_null / len(fraud_rows) * 100))
 
 # discovers the genuine rows
 genuine_rows = df[df['isFraud'] == 0]
 print(genuine_rows.shape)
-print(len(genuine_rows))
 
 genuine_rows_without_null = genuine_rows.dropna()
 print(genuine_rows_without_null.shape)
-print(len(genuine_rows_without_null))
 
 genuine_rows_with_null = (len(genuine_rows) - len(genuine_rows_without_null))
 print('genuine_rows_with_null =', genuine_rows_with_null)
 
-print('missing rate in genuine rows =', (genuine_rows_with_null / len(genuine_rows) * 100))
+print('% of genuine rows with missing values =', (genuine_rows_with_null / len(genuine_rows) * 100))
 
 transfer_rows = df[df['type'] == 'TRANSFER']
 print(transfer_rows.shape)
-print(len(transfer_rows))
 
 transfer_rows_without_null = transfer_rows.dropna()
 print(transfer_rows_without_null.shape)
-print(len(transfer_rows_without_null))
 
 transfer_rows_with_null = (len(transfer_rows) - len(transfer_rows_without_null))
 print('transfer_rows_with_null =', transfer_rows_with_null)
 
-print('missing rate in TRANSFER rows =', (transfer_rows_with_null / len(transfer_rows) * 100))
+print('% of TRANSFER rows with missing value =', (transfer_rows_with_null / len(transfer_rows) * 100))
 
 # discovers the CASH_OUT rows
 cash_out_rows = df[df['type'] == 'CASH_OUT']
@@ -88,7 +82,7 @@ print(len(cash_out_rows_without_null))
 cash_out_rows_with_null = (len(cash_out_rows) - len(cash_out_rows_without_null))
 print('cash_out_rows_with_null =', cash_out_rows_with_null)
 
-print('missing rate in the CASH_OUT rows =', (cash_out_rows_with_null / len(cash_out_rows) * 100))
+print('% of CASH_OUT rows with missing values =', (cash_out_rows_with_null / len(cash_out_rows) * 100))
 
 payment_rows = df[df['type'] == 'PAYMENT']
 print(payment_rows.shape)
@@ -101,7 +95,7 @@ print(len(payment_rows_without_null))
 payment_rows_with_null = (len(payment_rows) - len(payment_rows_without_null))
 print('payment_rows_with_null = ', payment_rows_with_null)
 
-print('missing rate in PAYMENT rows =', (payment_rows_with_null / len(payment_rows) * 100))
+print('% of PAYMENT rows with missing values =', (payment_rows_with_null / len(payment_rows) * 100))
 
 # discovers the CASH_IN rows
 cash_in_rows = df[df['type'] == 'CASH_IN']
@@ -115,7 +109,7 @@ print(len(cash_in_rows_without_null))
 cash_in_rows_with_null = (len(cash_in_rows) - len(cash_in_rows_without_null))
 print('cash_in_rows_with_null =', cash_in_rows_with_null)
 
-print('missing rate in CASH_IN rows =', (cash_in_rows_with_null / len(cash_in_rows) * 100))
+print('% of CASH_IN rows with missing values =', (cash_in_rows_with_null / len(cash_in_rows) * 100))
 
 debit_rows = df[df['type'] == 'DEBIT']
 print(debit_rows.shape)
@@ -128,7 +122,7 @@ print(len(debit_rows_without_null))
 debit_rows_with_null = (len(debit_rows) - len(debit_rows_without_null))
 print('debit_rows_with_null =', debit_rows_with_null)
 
-print('missing rate in DEBIT rows =', (debit_rows_with_null / len(debit_rows) * 100))
+print('% of DEBIT rows with missing values =', (debit_rows_with_null / len(debit_rows) * 100))
 
 max_step = df['step'].max()
 print('max step =', max_step)
@@ -151,7 +145,8 @@ print(len(first_week_transactions_without_null))
 first_week_transactions_with_null = (len(first_week_transactions) - len(first_week_transactions_without_null))
 print('first_week_transactions_with_null =', first_week_transactions_with_null)
 
-print('missing rate in the first week =', (first_week_transactions_with_null / len(first_week_transactions) * 100))
+print('% of first week rows with missing values =', (first_week_transactions_with_null /
+                                                     len(first_week_transactions) * 100))
 
 two_week_hours = 14 * 24
 print(two_week_hours)
@@ -165,7 +160,8 @@ print(len(second_week_transactions_without_null))
 second_week_transactions_with_null = (len(second_week_transactions) - len(second_week_transactions_without_null))
 print('second_week_transactions_with_null =', second_week_transactions_with_null)
 
-print('missing rate in the second week =', (second_week_transactions_with_null / len(second_week_transactions) * 100))
+print('% of second week rows with missing values =', (second_week_transactions_with_null
+                                                      / len(second_week_transactions) * 100))
 
 three_week_hours = 21 * 24
 print(three_week_hours)
@@ -179,7 +175,7 @@ print(len(third_week_transactions_without_null))
 third_week_transactions_with_null = (len(third_week_transactions) - len(third_week_transactions_without_null))
 print('third_week_transactions_with_null =', third_week_transactions_with_null)
 
-print('missing rate in the third week =',
+print('% of third week rows with missing values =',
       (third_week_transactions_with_null / len(third_week_transactions) * 100))
 
 remaining_days_hours = 743
@@ -194,7 +190,7 @@ remaining_days_transactions_with_null = (
         len(remaining_days_transactions) - len(remaining_days_transactions_without_null))
 print('remaining_days_transactions_with_null =', remaining_days_transactions_with_null)
 
-print('missing rate in the remaining days =',
+print('% of remaining days rows with missing values =',
       (remaining_days_transactions_with_null / len(remaining_days_transactions) * 100))
 
 fraud_df = df[df['isFraud'] == 1]
@@ -412,7 +408,7 @@ print('Loaded Model Accuracy:', loaded_model.score(X_test, y_test))
 # the last version of the app which works without the 'step' column
 def fraud(amount, transaction_type):
     """
-    It predicts whether a transaction is fraud or not based on the type and amount.
+    It predicts whether a transaction is fraud or not based on the transaction type and amount.
     """
     cash_out = transaction_type == 'CASH_OUT'
     transfer = transaction_type == 'TRANSFER'
@@ -421,10 +417,32 @@ def fraud(amount, transaction_type):
     return prediction
 
 
+# makes a dataset to evaluate the function of the app with multiple records.
+df[['type', 'amount']].head(10).to_csv('example.csv', index=False)
+
+
+def multiple_records(file):
+    """
+    It predicts whether the transactions which are in a csv file are fraud or not.
+    """
+    new_transactions = pd.read_csv(file)
+    new_transactions['transfer'] = new_transactions['type'] == 'TRANSFER'
+    new_transactions['cash out'] = new_transactions['type'] == 'CASH_OUT'
+    new_transactions['prediction'] = loaded_model.predict(new_transactions[['amount', 'cash out', 'transfer']])
+    return new_transactions
+
+
 outputs = gr.Textbox()
 
 app = gr.Interface(fn=fraud, inputs=['number', gr.Dropdown(label='Transaction_Type',
                                                            choices=['TRANSFER', 'CASH_OUT', 'CASH_IN', 'DEBIT',
                                                                     'PAYMENT'])],
-                   outputs=outputs, description='This is a fraud model')
-app.launch(share=True)
+                   outputs=outputs, description='Fraud Detection Application')
+
+multiple_records_app = gr.Interface(fn=multiple_records, inputs=gr.File(label='Multiple Records'),
+                                    outputs=gr.Dataframe(label='Fraud prediction'),
+                                    description='Fraud Detection Application')
+
+fraud_detection_app = gr.TabbedInterface([app, multiple_records_app],
+                                         ['Single Transaction', 'Multiple Transaction'])
+fraud_detection_app.launch(share=True)
