@@ -15,6 +15,9 @@ df.info()
 print(df.head())
 print(df.shape)
 
+# checks whether there are any duplicated rows.
+print('duplicated rows =', df.duplicated().sum())
+
 # deletes the balance columns because they are not reliable
 # and the name columns because they are not needed
 df = df.drop(['nameOrig', 'oldbalanceOrg', 'newbalanceOrig',
