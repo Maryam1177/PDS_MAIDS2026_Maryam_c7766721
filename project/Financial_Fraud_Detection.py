@@ -24,7 +24,6 @@ print(df.shape)
 
 # checks if there is any missing value because the model cannot work with empty cells
 print(df.isnull().sum())
-print(len(df))
 
 df_without_null = df.dropna()
 print(df_without_null.shape)
@@ -59,6 +58,7 @@ print('genuine_rows_with_null =', genuine_rows_with_null)
 
 print('% of genuine rows with missing values =', (genuine_rows_with_null / len(genuine_rows) * 100))
 
+# discovers the TRANSFER rows
 transfer_rows = df[df['type'] == 'TRANSFER']
 print(transfer_rows.shape)
 
@@ -68,29 +68,26 @@ print(transfer_rows_without_null.shape)
 transfer_rows_with_null = (len(transfer_rows) - len(transfer_rows_without_null))
 print('transfer_rows_with_null =', transfer_rows_with_null)
 
-print('% of TRANSFER rows with missing value =', (transfer_rows_with_null / len(transfer_rows) * 100))
+print('% of TRANSFER rows with missing values =', (transfer_rows_with_null / len(transfer_rows) * 100))
 
 # discovers the CASH_OUT rows
 cash_out_rows = df[df['type'] == 'CASH_OUT']
 print(cash_out_rows.shape)
-print(len(cash_out_rows))
 
 cash_out_rows_without_null = cash_out_rows.dropna()
 print(cash_out_rows_without_null.shape)
-print(len(cash_out_rows_without_null))
 
 cash_out_rows_with_null = (len(cash_out_rows) - len(cash_out_rows_without_null))
 print('cash_out_rows_with_null =', cash_out_rows_with_null)
 
 print('% of CASH_OUT rows with missing values =', (cash_out_rows_with_null / len(cash_out_rows) * 100))
 
+# discovers the PAYMENT rows
 payment_rows = df[df['type'] == 'PAYMENT']
 print(payment_rows.shape)
-print(len(payment_rows))
 
 payment_rows_without_null = payment_rows.dropna()
 print(payment_rows_without_null.shape)
-print(len(payment_rows_without_null))
 
 payment_rows_with_null = (len(payment_rows) - len(payment_rows_without_null))
 print('payment_rows_with_null = ', payment_rows_with_null)
@@ -100,24 +97,21 @@ print('% of PAYMENT rows with missing values =', (payment_rows_with_null / len(p
 # discovers the CASH_IN rows
 cash_in_rows = df[df['type'] == 'CASH_IN']
 print(cash_in_rows.shape)
-print(len(cash_in_rows))
 
 cash_in_rows_without_null = cash_in_rows.dropna()
 print(cash_in_rows_without_null.shape)
-print(len(cash_in_rows_without_null))
 
 cash_in_rows_with_null = (len(cash_in_rows) - len(cash_in_rows_without_null))
 print('cash_in_rows_with_null =', cash_in_rows_with_null)
 
 print('% of CASH_IN rows with missing values =', (cash_in_rows_with_null / len(cash_in_rows) * 100))
 
+# discovers the DEBIT rows
 debit_rows = df[df['type'] == 'DEBIT']
 print(debit_rows.shape)
-print(len(debit_rows))
 
 debit_rows_without_null = debit_rows.dropna()
 print(debit_rows_without_null.shape)
-print(len(debit_rows_without_null))
 
 debit_rows_with_null = (len(debit_rows) - len(debit_rows_without_null))
 print('debit_rows_with_null =', debit_rows_with_null)
@@ -140,7 +134,6 @@ print(first_week_transactions)
 
 first_week_transactions_without_null = first_week_transactions.dropna()
 print(first_week_transactions_without_null.shape)
-print(len(first_week_transactions_without_null))
 
 first_week_transactions_with_null = (len(first_week_transactions) - len(first_week_transactions_without_null))
 print('first_week_transactions_with_null =', first_week_transactions_with_null)
@@ -149,13 +142,12 @@ print('% of first week rows with missing values =', (first_week_transactions_wit
                                                      len(first_week_transactions) * 100))
 
 two_week_hours = 14 * 24
-print(two_week_hours)
+print('two week hours =', two_week_hours)
 second_week_transactions = df[df['step'].between(one_week_hour + 1, two_week_hours)]
 print(second_week_transactions)
 
 second_week_transactions_without_null = second_week_transactions.dropna()
 print(second_week_transactions_without_null.shape)
-print(len(second_week_transactions_without_null))
 
 second_week_transactions_with_null = (len(second_week_transactions) - len(second_week_transactions_without_null))
 print('second_week_transactions_with_null =', second_week_transactions_with_null)
@@ -164,13 +156,12 @@ print('% of second week rows with missing values =', (second_week_transactions_w
                                                       / len(second_week_transactions) * 100))
 
 three_week_hours = 21 * 24
-print(three_week_hours)
+print('three week hours =', three_week_hours)
 third_week_transactions = df[df['step'].between(two_week_hours + 1, three_week_hours)]
 print(third_week_transactions)
 
 third_week_transactions_without_null = third_week_transactions.dropna()
 print(third_week_transactions_without_null.shape)
-print(len(third_week_transactions_without_null))
 
 third_week_transactions_with_null = (len(third_week_transactions) - len(third_week_transactions_without_null))
 print('third_week_transactions_with_null =', third_week_transactions_with_null)
@@ -184,7 +175,6 @@ print(remaining_days_transactions)
 
 remaining_days_transactions_without_null = remaining_days_transactions.dropna()
 print(remaining_days_transactions_without_null.shape)
-print(len(remaining_days_transactions_without_null))
 
 remaining_days_transactions_with_null = (
         len(remaining_days_transactions) - len(remaining_days_transactions_without_null))
@@ -370,7 +360,21 @@ clf = LogisticRegression(solver='lbfgs', max_iter=1000)
 clf.fit(X_train, y_train)
 
 y_pred = clf.predict(X_test)
+print('Real_fraud', y_test.sum())
+print('Fraud_predicted', y_pred.sum())
 print('Model Accuracy on Test Set:', clf.score(X_test, y_test))
+
+# compares the number of real fraud transactions with the number of the fraud transactions which the model predicts.
+a = np.array(['Real fraud', 'Fraud predicted'])
+b = np.array([1560, 1238])
+
+plt.bar(a, b, color='black')
+
+plt.title('Real fraud Vs Fraud predicted')
+plt.xlabel('Fraud source')
+plt.ylabel('Number of fraud transactions')
+
+plt.show()
 
 # saves the model with 'pickle' and it opens it again to check whether it is saved correctly.
 filename = 'model_fraud.sav'
