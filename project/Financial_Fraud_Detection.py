@@ -242,6 +242,10 @@ print('fraud with high value percentage =', fraud_with_high_value_percentage)
 # shows the value names in the Amount Category column
 print(df['Amount Category'].unique())
 
+# shows the range of the amount for each category
+print(df.groupby('Amount Category')['amount'].max())
+print(df.groupby('Amount Category')['amount'].min())
+
 # shows the mean, median and skewness of the 'amount' column
 print('mean amount =', df['amount'].mean())
 print('median amount =', df['amount'].median())
