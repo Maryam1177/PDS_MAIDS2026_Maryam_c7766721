@@ -333,6 +333,13 @@ df['transfer'] = df['type'] == 'TRANSFER'
 df['cash out'] = df['type'] == 'CASH_OUT'
 print(df.head())
 
+# shows the correlation between the numeric columns
+print(df.corr(numeric_only=True))
+
+# shows the correlation between the numeric columns and isFraud column
+print('correlation with isFraud', df.corr(numeric_only=True)['isFraud'])
+
+
 # when it's checked in app, it shows that it really depends on the 'step' and with the high step even when
 # the 'CASH_IN' transaction type which never had fraud is chosen, it predicts fraud. As the future transactions always
 # have high step, the model cannot predict correctly.
