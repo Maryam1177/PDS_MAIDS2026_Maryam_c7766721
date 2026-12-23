@@ -6,6 +6,7 @@ from sklearn.linear_model import LogisticRegression
 import pickle
 import gradio as gr
 import warnings
+from sklearn.metrics import confusion_matrix, recall_score, precision_score, f1_score
 
 warnings.filterwarnings('ignore')
 
@@ -343,7 +344,6 @@ print(df.corr(numeric_only=True))
 # shows the correlation between the numeric columns and isFraud column
 print('correlation with isFraud', df.corr(numeric_only=True)['isFraud'])
 
-
 # when it's checked in app, it shows that it really depends on the 'step' and with the high step even when
 # the 'CASH_IN' transaction type which never had fraud is chosen, it predicts fraud. As the future transactions always
 # have high step, the model cannot predict correctly.
@@ -374,21 +374,42 @@ clf = LogisticRegression(solver='lbfgs', max_iter=1000)
 clf.fit(X_train, y_train)
 
 y_pred = clf.predict(X_test)
-print('Real_fraud', y_test.sum())
-print('Fraud_predicted', y_pred.sum())
+# print('Real_fraud', y_test.sum())
+# print('Fraud_predicted', y_pred.sum())
 print('Model Accuracy on Test Set:', clf.score(X_test, y_test))
 
-# compares the number of real fraud transactions with the number of the fraud transactions which the model predicts.
-a = np.array(['Real fraud', 'Fraud predicted'])
-b = np.array([1560, 1238])
+# calculates the confusion matrix between the y_test and y_pred.
+print(confusion_matrix(y_test, y_pred))
 
-plt.bar(a, b, color='black')
+# calculates the precision, recall and F1 between y_test and y_pred.
+print('Precision:', precision_score(y_test, y_pred))
+print('Recall:', recall_score(y_test, y_pred))
+print('F1:', f1_score(y_test, y_pred))
 
-plt.title('Real fraud Vs Fraud predicted')
-plt.xlabel('Fraud source')
-plt.ylabel('Number of fraud transactions')
-
+# makes a graph for Accuracy, Precision, Recall and F1. It compares them.
+a = np.array(['Accuracy', 'Precision', 'Recall', 'F1'])
+b = np.array([clf.score(X_test, y_test), precision_score(y_test, y_pred),
+              recall_score(y_test, y_pred), f1_score(y_test, y_pred)])
+plt.bar(a, b, color='navy')
+plt.title('Model performance metrics')
+plt.xlabel('Metrics')
+plt.ylabel('Score')
 plt.show()
+
+
+# the graph only shows the total number of the fraud predicted and does not show
+# which of them were correct or not, so the confusion matrix replaces it.
+# # compares the number of real fraud transactions with the number of the fraud transactions which the model predicts.
+# a = np.array(['Real fraud', 'Fraud predicted'])
+# b = np.array([1560, 1238])
+
+# plt.bar(a, b, color='black')
+#
+# plt.title('Real fraud Vs Fraud predicted')
+# plt.xlabel('Fraud source')
+# plt.ylabel('Number of fraud transactions')
+#
+# plt.show()
 
 # saves the model with 'pickle' and it opens it again to check whether it is saved correctly.
 filename = 'model_fraud.sav'
